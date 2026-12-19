@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Cats · 校园猫图鉴</title>
+  <!--
+  ==============================================================================
+  《Campus Cats · 校园猫图鉴》首页 —— 独立可运行版（电脑端 + 手机端）
+  ==============================================================================
+  本文件是从完整项目中单独剥离出来的「首页」部分，只包含：
+    · 电脑端编辑风首页（Campus Cats / A little warmth in our university）
+    · 手机端《校园猫咪温柔日常》App 预览（手机壳内）
+    · 照片点击放大灯箱
+    · Join Us 联系弹窗
+  已移除：全屏电影海报页、流式猫咪图鉴页、本地换图说明弹窗。
+
+  文件依赖（保持在同目录下即可正常显示）：
+    ./assets/images/bush_orig_1.webp      灌木丛探头（主横幅）
+    ./assets/images/bush_orig_2.webp      夜景蹲坐（左栏实拍卡）
+    ./assets/images/bush_thumb_1..3.webp  底部三张缩略图
+    ./assets/images/bush_card_left.webp   左栏卡片备用图
+    ./assets/images/mobile_hero_upside.webp  手机端顶部主视觉（倒置）
+    ./assets/images/mobile_profile_cat.webp  手机端 CAT PROFILE 照片
+    ./assets/fonts/*.ttf                  本地字体（缺失时回退到 Google Fonts）
+
+  原先指向海报页 / 图鉴页的入口，现在都已接到本页内的真实交互：
+    · Gallery、手机端 ☰ 菜单、相册 tab、MORE →、中央猫爪 → 打开丧彪的 5 张照片灯箱
+    · Stories → 定位到语录卡并短暂柔光高亮
+    · 探索更多 → 定位到 About Our Cat 档案区
+  灯箱支持「← 上一张 / 下一张 →」按钮、键盘左右方向键翻页、Esc 关闭。
+  ==============================================================================
+  -->
+  <meta name="description" content="Campus Cats · 校园猫图鉴：阳光下的校园猫咪杂志风首页，内含《校园猫咪温柔日常》手机端预览、丧彪的实拍相册灯箱与共建联系邮箱。全站资源本地自托管，零外部请求。" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <style>
+/* ==========================================================================
+       0A. 自托管字体子集（按本页字符集优化，运行时零外部请求；OFL 许可见 assets/fonts/gf/licenses/）
+       ========================================================================== */
+    @font-face {font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 400; font-display: swap;
+      src: url('./assets/fonts/gf/cormorant-garamond-400-italic-0.woff2') format('woff2');}
+    @font-face {font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: swap;
+      src: url('./assets/fonts/gf/cormorant-garamond-600-italic-1.woff2') format('woff2');}
+    @font-face {font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap;
+      src: url('./assets/fonts/gf/cormorant-garamond-500-normal-2.woff2') format('woff2');}
+    @font-face {font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap;
+      src: url('./assets/fonts/gf/cormorant-garamond-600-normal-3.woff2') format('woff2');}
+    @font-face {font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 700; font-display: swap;
+      src: url('./assets/fonts/gf/cormorant-garamond-700-normal-4.woff2') format('woff2');}
+    @font-face {font-family: 'Dancing Script'; font-style: normal; font-weight: 500; font-display: swap;
+      src: url('./assets/fonts/gf/dancing-script-500-normal-5.woff2') format('woff2');}
+    @font-face {font-family: 'Dancing Script'; font-style: normal; font-weight: 600; font-display: swap;
+      src: url('./assets/fonts/gf/dancing-script-600-normal-6.woff2') format('woff2');}
+    @font-face {font-family: 'Long Cang'; font-style: normal; font-weight: 400; font-display: swap;
+      src: url('./assets/fonts/gf/long-cang-400-normal-7.woff2') format('woff2');}
+    @font-face {font-family: 'Ma Shan Zheng'; font-style: normal; font-weight: 400; font-display: swap;
+      src: url('./assets/fonts/gf/ma-shan-zheng-400-normal-8.woff2') format('woff2');}
+    @font-face {font-family: 'Noto Sans SC'; font-style: normal; font-weight: 400; font-display: swap;
+      src: url('./assets/fonts/gf/noto-sans-sc-400-normal-9.woff2') format('woff2');}
+    @font-face {font-family: 'Noto Sans SC'; font-style: normal; font-weight: 500; font-display: swap;
+      src: url('./assets/fonts/gf/noto-sans-sc-500-normal-10.woff2') format('woff2');}
+    @font-face {font-family: 'Noto Sans SC'; font-style: normal; font-weight: 700; font-display: swap;
+      src: url('./assets/fonts/gf/noto-sans-sc-700-normal-11.woff2') format('woff2');}
+    @font-face {font-family: 'Noto Serif SC'; font-style: normal; font-weight: 500; font-display: swap;
+      src: url('./assets/fonts/gf/noto-serif-sc-500-normal-12.woff2') format('woff2');}
+    @font-face {font-family: 'Noto Serif SC'; font-style: normal; font-weight: 600; font-display: swap;
+      src: url('./assets/fonts/gf/noto-serif-sc-600-normal-13.woff2') format('woff2');}
+    @font-face {font-family: 'Noto Serif SC'; font-style: normal; font-weight: 700; font-display: swap;
+      src: url('./assets/fonts/gf/noto-serif-sc-700-normal-14.woff2') format('woff2');}
+    @font-face {font-family: 'Playfair Display'; font-style: italic; font-weight: 400; font-display: swap;
+      src: url('./assets/fonts/gf/playfair-display-400-italic-15.woff2') format('woff2');}
+    @font-face {font-family: 'Playfair Display'; font-style: italic; font-weight: 500; font-display: swap;
+      src: url('./assets/fonts/gf/playfair-display-500-italic-16.woff2') format('woff2');}
+    @font-face {font-family: 'Playfair Display'; font-style: normal; font-weight: 500; font-display: swap;
+      src: url('./assets/fonts/gf/playfair-display-500-normal-17.woff2') format('woff2');}
+    @font-face {font-family: 'Playfair Display'; font-style: normal; font-weight: 600; font-display: swap;
+      src: url('./assets/fonts/gf/playfair-display-600-normal-18.woff2') format('woff2');}
+    @font-face {font-family: 'ZCOOL KuaiLe'; font-style: normal; font-weight: 400; font-display: swap;
+      src: url('./assets/fonts/gf/zcool-kuaile-400-normal-19.woff2') format('woff2');}
+/* ==========================================================================
+       0. 本地离线字体声明 (@font-face)
+       ========================================================================== */
+    @font-face {font-family: 'ZCOOL KuaiLe Local';
+      src: url('./assets/fonts/CampusCatTitle-Subset.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;}
+
+@font-face {font-family: 'Ma Shan Zheng Local';
+      src: url('./assets/fonts/CampusCatHandwrite-Subset.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;}
+
+@font-face {font-family: 'Long Cang Local';
+      src: url('./assets/fonts/CampusCatHandwrite-Subset.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;}
+
+/* ==========================================================================
+       1. 全局设计变量
+       ========================================================================== */
+    :root {
+      --cream-title: rgba(255, 250, 240, 0.90);
+      --cream-text: rgba(255, 249, 238, 0.96);
+      --cream-muted: rgba(255, 244, 224, 0.82);
+      --warm-amber: #e89b42;
+
+      --ed-bg-cream: #f4efe4;
+      --ed-card-cream: #f8f4ea;
+      --ed-sage-card: #dce0ca;
+      --ed-olive-dark: #6b7050;
+      --ed-olive-hover: #585d40;
+      --ed-text-dark: #2c2921;
+      --ed-text-mid: #6e695b;
+
+      --font-editorial-serif: 'Cormorant Garamond', 'Playfair Display', 'Georgia', 'Noto Serif SC', serif;
+      --font-script: 'Dancing Script', 'Cormorant Garamond', cursive, serif;
+      --font-cn-serif: 'Noto Serif SC', 'STKaiti', 'Songti SC', serif;
+      --font-title: 'ZCOOL KuaiLe Local', 'ZCOOL KuaiLe', 'Ma Shan Zheng Local', 'Ma Shan Zheng', 'YouYuan', 'STYuanti-SC-Regular', 'PingFang SC', cursive, sans-serif;
+      --font-handwrite: 'Ma Shan Zheng Local', 'Long Cang Local', 'STKaiti', 'Kaiti SC', 'KaiTi', 'Ma Shan Zheng', 'Long Cang', 'Noto Serif SC', serif;
+      --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+
+      --px: 0px;
+      --py: 0px;
+      --noise-opacity: 0.055;
+    }
+
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #1c1008;
+      font-family: var(--font-sans);
+      color: var(--cream-text);
+    }
+
+/* ==========================================================================
+       2. 多视觉风格整屏纵向滑动主容器 (#masterViewportDeck)
+       ========================================================================== */
+    .master-viewport-deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+.deck-screen {
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      transition:
+        transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+.deck-screen.screen-editorial-home {
+      z-index: 30;
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+/* ==========================================================================
+       3. 第 1 屏（Screen 0）—— 电脑端视觉风格《阳光下的校园猫咪网页》
+       ========================================================================== */
+    .screen-editorial-home {
+      background-color: var(--ed-bg-cream);
+      color: var(--ed-text-dark);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+.desktop-home-layout {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+.ed-navbar {
+      width: 100%;
+      height: clamp(58px, 7.6vh, 74px);
+      padding: 0 clamp(22px, 4.2vw, 64px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, rgba(244, 239, 228, 0.94) 0%, rgba(235, 229, 212, 0.84) 50%, rgba(244, 239, 228, 0.94) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(120, 114, 92, 0.12);
+      flex-shrink: 0;
+      z-index: 40;
+    }
+
+.ed-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+.ed-paw-logo {
+      width: 30px;
+      height: 30px;
+      fill: var(--ed-olive-dark);
+      flex-shrink: 0;
+    }
+
+.ed-brand-title {
+      font-family: var(--font-editorial-serif);
+      font-size: clamp(1.35rem, 2.05vw, 1.82rem);
+      font-weight: 600;
+      color: #2b2820;
+      letter-spacing: 0.01em;
+    }
+
+.ed-brand-divider {
+      width: 1px;
+      height: 26px;
+      background: rgba(90, 85, 68, 0.28);
+      margin: 0 2px;
+    }
+
+.ed-brand-tagline {
+      font-family: var(--font-editorial-serif);
+      font-style: italic;
+      font-size: clamp(0.76rem, 0.95vw, 0.92rem);
+      line-height: 1.18;
+      color: #6a6557;
+    }
+
+.ed-nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 30px);
+    }
+
+.ed-nav-link {
+      appearance: none;
+      background: transparent;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: clamp(0.84rem, 1vw, 0.95rem);
+      font-weight: 400;
+      color: #3a362c;
+      cursor: pointer;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+.ed-nav-link:hover {
+      color: var(--ed-olive-dark);
+    }
+
+.ed-nav-link.active {
+      font-weight: 600;
+      color: #221f18;
+    }
+
+.ed-nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--ed-olive-dark);
+      border-radius: 2px;
+    }
+
+.ed-device-switch-btn {
+      appearance: none;
+      border: 1px solid rgba(107, 112, 80, 0.38);
+      background: rgba(107, 112, 80, 0.1);
+      color: #484c34;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+.ed-device-switch-btn:hover {
+      background: var(--ed-olive-dark);
+      color: #fbf8f0;
+    }
+
+.ed-join-btn {
+      appearance: none;
+      border: none;
+      background: var(--ed-olive-dark);
+      color: #f9f6ee;
+      font-family: var(--font-sans);
+      font-size: clamp(0.8rem, 0.94vw, 0.9rem);
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(85, 90, 62, 0.22);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+.ed-join-btn:hover {
+      background: var(--ed-olive-hover);
+      transform: translateY(-1px);
+    }
+
+.ed-hero-banner {
+      position: relative;
+      width: 100%;
+      height: clamp(290px, 53.5vh, 520px);
+      overflow: hidden;
+      background: #6b6844;
+      flex-shrink: 0;
+    }
+
+.ed-hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 42%;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+.ed-hero-banner:hover .ed-hero-bg-img {
+      transform: scale(1.012);
+    }
+
+.ed-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(96, 86, 48, 0.46) 0%,
+        rgba(108, 98, 56, 0.28) 38%,
+        rgba(108, 98, 56, 0.04) 64%,
+        transparent 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 clamp(28px, 6.2vw, 96px);
+    }
+
+.ed-hero-text-box {
+      max-width: 540px;
+      color: #fbf7ef;
+    }
+
+.ed-hero-main-title {
+      font-family: var(--font-editorial-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(2.8rem, 5.8vw, 5.1rem);
+      line-height: 1.02;
+      letter-spacing: 0.01em;
+      color: #fdfaf2;
+      text-shadow: 0 4px 20px rgba(42, 36, 16, 0.28);
+      margin-bottom: clamp(10px, 1.6vh, 18px);
+    }
+
+.ed-hero-subtitle {
+      font-family: var(--font-editorial-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.35rem, 2.35vw, 2.15rem);
+      line-height: 1.24;
+      color: rgba(253, 249, 240, 0.95);
+      text-shadow: 0 2px 12px rgba(42, 36, 16, 0.26);
+      margin-bottom: clamp(12px, 2vh, 20px);
+    }
+
+.ed-hero-rule {
+      width: 56px;
+      height: 1.5px;
+      background: rgba(253, 249, 240, 0.52);
+      margin-bottom: clamp(10px, 1.8vh, 18px);
+    }
+
+.ed-hero-cn-desc {
+      font-family: var(--font-sans);
+      font-size: clamp(0.84rem, 1.05vw, 1rem);
+      font-weight: 400;
+      line-height: 1.68;
+      letter-spacing: 0.04em;
+      color: rgba(253, 249, 240, 0.92);
+      text-shadow: 0 1px 8px rgba(36, 30, 12, 0.35);
+      margin-bottom: clamp(16px, 2.8vh, 28px);
+    }
+
+.ed-explore-btn {
+      appearance: none;
+      background: rgba(255, 250, 238, 0.14);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 250, 238, 0.62);
+      color: #fffcf5;
+      font-family: var(--font-sans);
+      font-size: clamp(0.82rem, 0.98vw, 0.94rem);
+      letter-spacing: 0.06em;
+      padding: 9px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.24s ease;
+    }
+
+.ed-explore-btn:hover {
+      background: rgba(255, 250, 238, 0.92);
+      color: #363222;
+      transform: translateX(3px);
+    }
+
+.ed-bottom-bento {
+      flex: 1;
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: clamp(14px, 2.4vh, 26px) clamp(22px, 4.2vw, 64px);
+      display: grid;
+      grid-template-columns: 1.28fr 0.85fr 1.62fr;
+      gap: clamp(14px, 1.8vw, 26px);
+      align-items: stretch;
+      min-height: 0;
+    }
+
+.ed-left-photo-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #d8d0c0;
+      box-shadow: 0 8px 24px rgba(52, 44, 28, 0.08);
+      cursor: pointer;
+      min-height: 170px;
+    }
+
+.ed-left-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+.ed-left-photo-card:hover img {
+      transform: scale(1.035);
+    }
+
+.ed-about-card {
+      background: var(--ed-card-cream);
+      border: 1px solid rgba(140, 132, 110, 0.14);
+      border-radius: 14px;
+      padding: clamp(14px, 2.2vh, 24px) clamp(16px, 1.8vw, 26px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 20px rgba(52, 44, 28, 0.04);
+    }
+
+.ed-about-paw {
+      width: 16px;
+      height: 16px;
+      fill: var(--ed-olive-dark);
+      margin-bottom: 4px;
+    }
+
+.ed-about-heading {
+      font-family: var(--font-editorial-serif);
+      font-size: clamp(1.22rem, 1.65vw, 1.55rem);
+      font-weight: 600;
+      color: #2c2921;
+      margin-bottom: clamp(8px, 1.4vh, 14px);
+    }
+
+.ed-meta-table {
+      display: grid;
+      grid-template-columns: 68px 12px 1fr;
+      row-gap: clamp(4px, 0.8vh, 8px);
+      font-size: clamp(0.78rem, 0.92vw, 0.88rem);
+      margin-bottom: clamp(8px, 1.5vh, 14px);
+    }
+
+.ed-meta-key {
+      color: #7d7767;
+      font-family: var(--font-editorial-serif);
+      font-size: 0.95em;
+    }
+
+.ed-meta-dot {
+      color: #7d7767;
+      text-align: center;
+    }
+
+.ed-meta-val {
+      color: #2f2c23;
+      font-family: var(--font-editorial-serif);
+      font-weight: 600;
+    }
+
+.ed-about-cn-text {
+      font-size: clamp(0.78rem, 0.9vw, 0.86rem);
+      line-height: 1.65;
+      color: #5c5749;
+      margin-bottom: 8px;
+    }
+
+.ed-about-bottom-line {
+      width: 44px;
+      height: 1.5px;
+      background: rgba(110, 104, 86, 0.28);
+    }
+
+.ed-right-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(10px, 1.6vh, 16px);
+      min-height: 0;
+    }
+
+.ed-quote-card {
+      position: relative;
+      flex: 1.08;
+      background: var(--ed-sage-card);
+      border-radius: 14px;
+      padding: clamp(14px, 2.2vh, 24px) clamp(20px, 2.4vw, 32px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(65, 72, 45, 0.06);
+    }
+
+.ed-quote-text {
+      font-family: var(--font-cn-serif);
+      font-size: clamp(0.98rem, 1.38vw, 1.32rem);
+      font-weight: 500;
+      line-height: 1.72;
+      letter-spacing: 0.05em;
+      color: #36382b;
+      z-index: 2;
+    }
+
+.ed-quote-line-dash {
+      display: inline-block;
+      width: 46px;
+      height: 1px;
+      background: rgba(58, 62, 44, 0.45);
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+
+.ed-quote-cat-doodle {
+      position: absolute;
+      top: 16%;
+      right: 7%;
+      width: clamp(42px, 4.2vw, 58px);
+      height: clamp(42px, 4.2vw, 58px);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+.ed-quote-paw-watermark {
+      position: absolute;
+      bottom: -6px;
+      right: 5%;
+      width: 48px;
+      height: 48px;
+      fill: rgba(105, 112, 80, 0.12);
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+.ed-thumbs-row {
+      flex: 0.95;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(10px, 1.2vw, 16px);
+      min-height: 82px;
+    }
+
+.ed-thumb-item {
+      position: relative;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #d8d0c0;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(45, 38, 22, 0.08);
+    }
+
+.ed-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+      display: block;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+.ed-thumb-item:hover img {
+      transform: scale(1.06);
+    }
+
+/* ==========================================================================
+       3B. 第 1 屏（Screen 0）—— 手机端视觉风格《校园猫咪温柔日常.png》1:1 复刻
+       在手机端视口 (<= 768px) 或手动开启「📱 手机端视觉风格预览」时展示
+       ========================================================================== */
+    .mobile-home-wrapper {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      background: #2c281e;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+/* 当处于手机屏幕或开启手机端预览模式时，切换显示手机端视觉风格 */
+    body.force-mobile-home .desktop-home-layout {
+      display: none;
+    }
+
+body.force-mobile-home .mobile-home-wrapper {
+      display: flex;
+    }
+
+/* 电脑端预览手机视觉风格时的顶部返回条 */
+    .mob-preview-floating-switch {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 65;
+      appearance: none;
+      border: 1px solid rgba(255, 248, 232, 0.35);
+      background: rgba(42, 38, 26, 0.78);
+      backdrop-filter: blur(8px);
+      color: #fdf9ef;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+
+.mob-phone-shell {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      background: #f2ede2;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+      padding-bottom: 64px; /* 留出底部固定 Tab 栏高度 */
+    }
+
+/* 手机端顶部毛玻璃导航栏 */
+    .mob-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(244, 239, 226, 0.62) 0%, rgba(244, 239, 226, 0.22) 78%, transparent 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 25;
+    }
+
+.mob-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+.mob-brand-paw {
+      width: 24px;
+      height: 24px;
+      fill: #6c7050;
+    }
+
+.mob-brand-title {
+      font-family: var(--font-editorial-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: #464336;
+      letter-spacing: 0.01em;
+    }
+
+.mob-hamburger-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+.mob-hamburger-btn span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #faf6ec;
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+/* 手机端顶部倒挂猫咪暖阳主横幅 */
+    .mob-hero-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 0.92;
+      min-height: 340px;
+      max-height: 420px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #6c6a45;
+    }
+
+.mob-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 36%;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+
+.mob-hero-left-content {
+      position: absolute;
+      left: 24px;
+      top: 66px;
+      bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      /* 下移让出倒挂猫左眼：上移会压顶部导航、左移会裁出屏 */
+      transform: translateY(32px);
+      z-index: 10;
+      color: #fffcf5;
+    }
+
+.mob-script-title {
+      font-family: var(--font-script);
+      font-size: 3.15rem;
+      font-weight: 500;
+      line-height: 0.94;
+      color: #fffdf8;
+      text-shadow: 0 3px 14px rgba(42, 36, 14, 0.36);
+      margin-bottom: 14px;
+      transform: rotate(-4deg);
+    }
+
+.mob-hero-sub {
+      font-family: var(--font-editorial-serif);
+      font-size: 1.05rem;
+      line-height: 1.28;
+      color: rgba(255, 252, 244, 0.95);
+      text-shadow: 0 2px 8px rgba(35, 30, 12, 0.38);
+      margin-bottom: 10px;
+    }
+
+.mob-hero-divider {
+      width: 42px;
+      height: 1px;
+      background: rgba(255, 252, 244, 0.65);
+      margin-bottom: 10px;
+    }
+
+.mob-hero-paw-mini {
+      width: 18px;
+      height: 18px;
+      fill: #fffdf8;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 2px 6px rgba(35, 30, 12, 0.32));
+    }
+
+.mob-explore-pill {
+      appearance: none;
+      background: rgba(68, 66, 42, 0.34);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 250, 238, 0.72);
+      color: #fffdf8;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+    }
+
+.mob-carousel-dots {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 12;
+    }
+
+.mob-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 252, 244, 0.85);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+.mob-dot.active {
+      background: #fffdf8;
+    }
+
+/* 手机端圆角奶油色抽屉主体容器 */
+    .mob-sheet-body {
+      position: relative;
+      margin-top: -22px;
+      border-radius: 24px 24px 0 0;
+      background: #f2ede2;
+      padding: 16px 16px 22px;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+/* 卡片 1：认识这位小朋友 / CAT PROFILE */
+    .mob-profile-card {
+      position: relative;
+      background: #f9f6ef;
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 6px 20px rgba(60, 52, 34, 0.05);
+      overflow: hidden;
+    }
+
+.mob-card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+.mob-section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+.mob-section-paw {
+      width: 17px;
+      height: 17px;
+      fill: #6c7050;
+    }
+
+.mob-section-cn-title {
+      font-family: var(--font-cn-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #363329;
+      letter-spacing: 0.03em;
+    }
+
+.mob-profile-en-tag {
+      font-family: var(--font-editorial-serif);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: #938d7c;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+.mob-profile-en-tag::after {
+      content: '';
+      display: inline-block;
+      width: 22px;
+      height: 1px;
+      background: #9c9584;
+    }
+
+.mob-profile-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+.mob-profile-photo-wrap {
+      border-radius: 11px;
+      overflow: hidden;
+      aspect-ratio: 1.62 / 1;
+      background: #dfd7c6;
+      cursor: pointer;
+    }
+
+.mob-profile-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+.mob-profile-meta {
+      position: relative;
+      z-index: 2;
+    }
+
+.mob-meta-list {
+      display: grid;
+      grid-template-columns: 50px 10px 1fr;
+      row-gap: 3px;
+      font-size: 0.76rem;
+      margin-bottom: 8px;
+    }
+
+.mob-meta-k {
+      color: #827c6c;
+      font-family: var(--font-editorial-serif);
+    }
+
+.mob-meta-sep {
+      color: #827c6c;
+      text-align: center;
+    }
+
+.mob-meta-v {
+      color: #353127;
+      font-family: var(--font-editorial-serif);
+      font-weight: 600;
+    }
+
+.mob-profile-desc {
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: #5a5547;
+    }
+
+.mob-profile-watermark-paw {
+      position: absolute;
+      right: 10px;
+      bottom: 22px;
+      width: 34px;
+      height: 34px;
+      fill: rgba(145, 138, 114, 0.22);
+      pointer-events: none;
+    }
+
+/* 卡片 2：暖阳散景语录横幅 */
+    .mob-quote-banner {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 22px;
+      box-shadow: 0 6px 18px rgba(55, 50, 30, 0.08);
+    }
+
+.mob-quote-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+.mob-quote-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(78, 76, 46, 0.26);
+      z-index: 2;
+    }
+
+.mob-quote-banner-text {
+      position: relative;
+      z-index: 3;
+      font-family: var(--font-handwrite);
+      font-size: 1.12rem;
+      line-height: 1.58;
+      letter-spacing: 0.06em;
+      color: #fffdf7;
+      text-shadow: 0 2px 8px rgba(34, 30, 12, 0.45);
+    }
+
+.mob-quote-tail-line {
+      display: inline-block;
+      width: 44px;
+      height: 1px;
+      background: rgba(255, 252, 242, 0.75);
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+/* 板块 3：校园猫咪 · 精选瞬间（左下角=第3张照片灌木丛探头，右下角=第2张照片路面回眸） */
+    .mob-featured-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+.mob-more-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      font-family: var(--font-editorial-serif);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      color: #7d7767;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+.mob-featured-two-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+.mob-featured-photo-card {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1.38 / 1;
+      background: #dfd7c6;
+      box-shadow: 0 4px 14px rgba(52, 44, 28, 0.08);
+      cursor: pointer;
+      position: relative;
+    }
+
+.mob-featured-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+.mob-featured-photo-card:hover img {
+      transform: scale(1.05);
+    }
+
+/* 手机端底部固定 5 图标导航栏 */
+    .mob-bottom-tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 56px;
+      background: #f6f1e7;
+      border-top: 1px solid rgba(140, 132, 110, 0.18);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 50;
+    }
+
+.mob-tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      color: #6c7050;
+      transition: transform 0.18s ease;
+    }
+
+.mob-tab-btn:hover {
+      transform: translateY(-2px);
+    }
+
+.nav-left-cluster {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+.footer-recruit-inner {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      font-family: var(--font-handwrite);
+      font-size: clamp(0.86rem, 1.26vw, 1.1rem);
+      color: rgba(255, 246, 230, 0.92);
+      letter-spacing: 0.08em;
+      text-shadow:
+        0 1px 4px rgba(20, 9, 2, 0.9),
+        0 2px 12px rgba(28, 12, 3, 0.72);
+    }
+
+.cat-stream-card {
+      background: linear-gradient(160deg, rgba(56, 32, 16, 0.72) 0%, rgba(36, 20, 10, 0.82) 100%);
+      border: 1px solid rgba(255, 240, 212, 0.16);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.26s ease;
+      box-shadow: 0 14px 34px rgba(10, 4, 1, 0.38);
+      position: relative;
+    }
+
+.cat-stream-card:nth-child(odd) {
+      transform: rotate(-0.5deg);
+    }
+
+.cat-stream-card:nth-child(even) {
+      transform: rotate(0.5deg);
+      margin-top: 8px;
+    }
+
+.cat-stream-card:hover {
+      transform: translateY(-5px) rotate(0deg) scale(1.01);
+      border-color: rgba(232, 155, 66, 0.65);
+      box-shadow: 0 20px 44px rgba(8, 3, 0, 0.58);
+    }
+
+.cat-stream-card.current-cat {
+      border-color: rgba(232, 155, 66, 0.85);
+    }
+
+.card-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #2b180c;
+    }
+
+.card-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+.cat-stream-card:hover .card-thumb-wrap img {
+      transform: scale(1.05);
+    }
+
+.card-zone-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(28, 14, 5, 0.72);
+      backdrop-filter: blur(6px);
+      color: #ffe8be;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 240, 210, 0.22);
+    }
+
+.card-photo-count {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(28, 14, 5, 0.68);
+      color: #fff5e2;
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+.card-body {
+      padding: 16px 18px 18px;
+    }
+
+.card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+.card-cat-name {
+      font-family: var(--font-title);
+      font-size: 1.32rem;
+      color: #fff7e8;
+      letter-spacing: 0.04em;
+    }
+
+.card-cat-coat {
+      font-size: 0.73rem;
+      color: #e89b42;
+    }
+
+.card-cat-quote {
+      font-family: var(--font-handwrite);
+      font-size: 1rem;
+      color: rgba(255, 245, 226, 0.86);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+.card-enter-hint {
+      font-size: 0.74rem;
+      color: rgba(255, 230, 185, 0.68);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 240, 210, 0.14);
+    }
+
+@keyframes leafFall {0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
+        opacity: 0;
+      }
+12% { opacity: 0.78; }
+88% { opacity: 0.72; }
+100% {
+        transform: translate3d(var(--leaf-drift, 110px), 108vh, 0) rotate(var(--leaf-rot, 320deg)) rotateX(180deg);
+        opacity: 0;
+      }}
+
+.scrapbook-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(20, 10, 4, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+.scrapbook-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+.scrapbook-modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #fdf6e9;
+      color: #362214;
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: 0 24px 60px rgba(15, 7, 2, 0.55);
+      border: 2px solid #e6d2b5;
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+.scrapbook-modal-backdrop.open .scrapbook-modal {
+      transform: translateY(0) scale(1);
+    }
+
+.modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #dcc3a1;
+    }
+
+.modal-title {
+      font-family: var(--font-title);
+      font-size: 1.42rem;
+      color: #5c3418;
+    }
+
+.modal-close-btn {
+      appearance: none;
+      border: none;
+      background: #efe2cd;
+      color: #5c3418;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+.primary-submit-btn {
+      appearance: none;
+      border: none;
+      background: #c86d32;
+      color: #fffaf2;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+.lightbox-img-wrap {
+      max-width: min(88vw, 820px);
+      max-height: 84vh;
+      background: #fbf6ea;
+      padding: 14px 14px 18px;
+      border-radius: 14px;
+      border: 1px solid #d8cbb3;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+.lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 12px;
+      border-radius: 8px;
+    }
+
+.scrapbook-toast {
+      position: fixed;
+      bottom: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 95;
+      background: rgba(38, 20, 8, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 240, 210, 0.35);
+      color: #fff8eb;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+.scrapbook-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+@media (max-width: 980px) {.ed-bottom-bento {
+        grid-template-columns: 1fr 1fr;
+      }
+.ed-right-column {
+        grid-column: 1 / -1;
+      }}
+
+/* 手机端屏幕 (<= 768px) 自动展示《校园猫咪温柔日常.png》手机端视觉风格！ */
+    @media (max-width: 768px) {.desktop-home-layout {
+        display: none;
+      }
+.mobile-home-wrapper {
+        display: flex;
+      }
+.mob-preview-floating-switch {
+        display: none;
+      }
+.mob-phone-shell {
+        max-width: 100%;
+      }
+.mob-bottom-tabbar {
+        max-width: 100%;
+      }}
+
+    /* ==========================================================================
+       灯箱翻页控件 · 语录卡高亮 · 主横幅内联猫爪
+       ========================================================================== */
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #lightboxCaptionText {
+      font-family: var(--font-handwrite);
+      font-size: 1.1rem;
+      color: #4e3018;
+    }
+    .lightbox-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lightbox-nav-btn {
+      appearance: none;
+      border: 1.5px solid #b8a184;
+      background: transparent;
+      color: #5c3418;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .lightbox-nav-btn:hover {
+      background: #6b7050;
+      border-color: #6b7050;
+      color: #fdf9f1;
+    }
+    .lightbox-counter {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #8a7458;
+      min-width: 46px;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+    .ed-inline-paw {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      vertical-align: -2px;
+      margin-left: 3px;
+      fill: currentColor;
+      opacity: 0.92;
+    }
+    @keyframes quoteGlowPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(255, 214, 140, 0); outline-color: rgba(255, 214, 140, 0); }
+      30%  { box-shadow: 0 0 0 4px rgba(255, 214, 140, 0.55), 0 0 48px 16px rgba(255, 205, 120, 0.65); outline-color: rgba(255, 214, 140, 0.8); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 214, 140, 0); outline-color: rgba(255, 214, 140, 0); }
+    }
+    .ed-quote-card.quote-glow {
+      animation: quoteGlowPulse 2s ease-out;
+      outline: 2px solid transparent;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="master-viewport-deck" id="masterViewportDeck">
+
+    <section class="deck-screen screen-editorial-home" id="editorialHomeSection" aria-label="阳光下的校园猫咪首页暨导航页">
+
+      <!-- ======================================================================
+           A. 电脑端首页布局（1:1 还原《阳光下的校园猫咪网页.png》）
+           ====================================================================== -->
+      <div class="desktop-home-layout" id="desktopHomeLayout">
+        <header class="ed-navbar">
+          <div class="ed-brand-group" id="edBrandLogo">
+            <svg class="ed-paw-logo" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 13.2c-2.6 0-4.8 1.9-5.3 4.3-.3 1.4.8 2.5 2.2 2.5 1.1 0 2-.5 3.1-.5s2 .5 3.1.5c1.4 0 2.5-1.1 2.2-2.5-.5-2.4-2.7-4.3-5.3-4.3zm-5.5-2.4c1.2 0 2.1-1.2 2.1-2.6S7.7 5.6 6.5 5.6 4.4 6.8 4.4 8.2s.9 2.6 2.1 2.6zm11 0c1.2 0 2.1-1.2 2.1-2.6s-.9-2.6-2.1-2.6-2.1 1.2-2.1 2.6.9 2.6 2.1 2.6zM9.6 8.6c1.2 0 2.2-1.3 2.2-2.8S10.8 3 9.6 3 7.4 4.3 7.4 5.8s1 2.8 2.2 2.8zm4.8 0c1.2 0 2.2-1.3 2.2-2.8S15.6 3 14.4 3s-2.2 1.3-2.2 2.8 1 2.8 2.2 2.8z"/>
+            </svg>
+            <span class="ed-brand-title">Campus Cats</span>
+            <span class="ed-brand-divider" aria-hidden="true"></span>
+            <span class="ed-brand-tagline">Tiny Cats,<br />Big Campus</span>
+          </div>
+
+          <nav class="ed-nav-links" aria-label="首页主导航">
+            <button type="button" class="ed-nav-link active" id="navHomeBtn">Home</button>
+            <button type="button" class="ed-nav-link" id="navGalleryBtn">Gallery</button>
+            <button type="button" class="ed-nav-link" id="navAboutBtn">About</button>
+            <button type="button" class="ed-nav-link" id="navStoriesBtn">Stories</button>
+            <button type="button" class="ed-device-switch-btn" id="btnSwitchToMobileView" title="点击切换预览手机端《校园猫咪温柔日常》视觉风格">
+              📱 手机端视觉风格
+            </button>
+            <button type="button" class="ed-join-btn" id="navJoinUsBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 13.2c-2.6 0-4.8 1.9-5.3 4.3-.3 1.4.8 2.5 2.2 2.5 1.1 0 2-.5 3.1-.5s2 .5 3.1.5c1.4 0 2.5-1.1 2.2-2.5-.5-2.4-2.7-4.3-5.3-4.3zm-5.5-2.4c1.2 0 2.1-1.2 2.1-2.6S7.7 5.6 6.5 5.6 4.4 6.8 4.4 8.2s.9 2.6 2.1 2.6zm11 0c1.2 0 2.1-1.2 2.1-2.6s-.9-2.6-2.1-2.6-2.1 1.2-2.1 2.6.9 2.6 2.1 2.6zM9.6 8.6c1.2 0 2.2-1.3 2.2-2.8S10.8 3 9.6 3 7.4 4.3 7.4 5.8s1 2.8 2.2 2.8zm4.8 0c1.2 0 2.2-1.3 2.2-2.8S15.6 3 14.4 3s-2.2 1.3-2.2 2.8 1 2.8 2.2 2.8z"/>
+              </svg>
+              <span>Join Us</span>
+            </button>
+          </nav>
+        </header>
+
+        <div class="ed-hero-banner">
+          <img
+            class="ed-hero-bg-img"
+            src="./assets/images/home_hero_banner.webp"
+            alt="Campus Cats 阳光下的校园猫咪主横幅"
+          />
+          <div class="ed-hero-overlay">
+            <div class="ed-hero-text-box">
+              <h1 class="ed-hero-main-title">Campus Cats</h1>
+              <p class="ed-hero-subtitle">
+                A little warmth<br />
+                in our university
+              </p>
+              <div class="ed-hero-rule" aria-hidden="true"></div>
+              <p class="ed-hero-cn-desc">
+                在校园的每一个午后，<br />
+                都有一只小猫，陪你看风吹过树梢。<svg class="ed-inline-paw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13.2c-2.6 0-4.8 1.9-5.3 4.3-.3 1.4.8 2.5 2.2 2.5 1.1 0 2-.5 3.1-.5s2 .5 3.1.5c1.4 0 2.5-1.1 2.2-2.5-.5-2.4-2.7-4.3-5.3-4.3zm-5.5-2.4c1.2 0 2.1-1.2 2.1-2.6S7.7 5.6 6.5 5.6 4.4 6.8 4.4 8.2s.9 2.6 2.1 2.6zm11 0c1.2 0 2.1-1.2 2.1-2.6s-.9-2.6-2.1-2.6-2.1 1.2-2.1 2.6.9 2.6 2.1 2.6zM9.6 8.6c1.2 0 2.2-1.3 2.2-2.8S10.8 3 9.6 3 7.4 4.3 7.4 5.8s1 2.8 2.2 2.8zm4.8 0c1.2 0 2.2-1.3 2.2-2.8S15.6 3 14.4 3s-2.2 1.3-2.2 2.8 1 2.8 2.2 2.8z"/></svg>
+              </p>
+              <button type="button" class="ed-explore-btn" id="btnHeroExploreMore" title="向下滑动进入全屏电影海报视觉风格页">
+                <span>探索更多</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ed-bottom-bento" id="edAboutSection">
+          <div class="ed-left-photo-card" id="edLeftPhotoCard" title="点击放大预览或进入全屏海报页">
+            <img
+              src="./assets/images/bush_card_left.webp"
+              alt="阳光下回眸的校园狸白猫"
+            />
+          </div>
+
+          <article class="ed-about-card">
+            <div>
+              <svg class="ed-about-paw" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 13.2c-2.6 0-4.8 1.9-5.3 4.3-.3 1.4.8 2.5 2.2 2.5 1.1 0 2-.5 3.1-.5s2 .5 3.1.5c1.4 0 2.5-1.1 2.2-2.5-.5-2.4-2.7-4.3-5.3-4.3zm-5.5-2.4c1.2 0 2.1-1.2 2.1-2.6S7.7 5.6 6.5 5.6 4.4 6.8 4.4 8.2s.9 2.6 2.1 2.6zm11 0c1.2 0 2.1-1.2 2.1-2.6s-.9-2.6-2.1-2.6-2.1 1.2-2.1 2.6.9 2.6 2.1 2.6zM9.6 8.6c1.2 0 2.2-1.3 2.2-2.8S10.8 3 9.6 3 7.4 4.3 7.4 5.8s1 2.8 2.2 2.8zm4.8 0c1.2 0 2.2-1.3 2.2-2.8S15.6 3 14.4 3s-2.2 1.3-2.2 2.8 1 2.8 2.2 2.8z"/>
+              </svg>
+              <h2 class="ed-about-heading">About Our Cat</h2>
+              <div class="ed-meta-table">
+                <span class="ed-meta-key">Name</span>
+                <span class="ed-meta-dot">·</span>
+                <span class="ed-meta-val" id="edAboutNameVal">丧彪</span>
+
+                <span class="ed-meta-key">Age</span>
+                <span class="ed-meta-dot">·</span>
+                <span class="ed-meta-val" id="edAboutAgeVal">Unknown</span>
+
+                <span class="ed-meta-key">Favorite</span>
+                <span class="ed-meta-dot">·</span>
+                <span class="ed-meta-val" id="edAboutFavVal">Sunshine</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="ed-about-cn-text">
+                一只在校园里自由漫步的猫，<br />
+                也是我们共同的朋友。
+              </p>
+              <div class="ed-about-bottom-line" aria-hidden="true"></div>
+            </div>
+          </article>
+
+          <div class="ed-right-column">
+            <div class="ed-quote-card">
+              <p class="ed-quote-text">
+                “ 和猫咪的相遇，<br />
+                &nbsp;&nbsp;是校园里最温柔的意外。”
+                <span class="ed-quote-line-dash" aria-hidden="true"></span>
+              </p>
+              <svg class="ed-quote-cat-doodle" viewBox="0 0 64 64" fill="none" stroke="#686d4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 26 L10 10 L24 18 C29 16.5 35 16.5 40 18 L54 10 L50 26 C54 32 54 42 48 48 C40 54 24 54 16 48 C10 42 10 32 14 26 Z"/>
+                <circle cx="24" cy="34" r="1.8" fill="#686d4f"/>
+                <circle cx="40" cy="34" r="1.8" fill="#686d4f"/>
+                <path d="M29 39 Q32 42 35 39"/>
+                <path d="M8 34 L15 35 M8 40 L15 39 M56 34 L49 35 M56 40 L49 39"/>
+              </svg>
+              <svg class="ed-quote-paw-watermark" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 13.2c-2.6 0-4.8 1.9-5.3 4.3-.3 1.4.8 2.5 2.2 2.5 1.1 0 2-.5 3.1-.5s2 .5 3.1.5c1.4 0 2.5-1.1 2.2-2.5-.5-2.4-2.7-4.3-5.3-4.3zm-5.5-2.4c1.2 0 2.1-1.2 2.1-2.6S7.7 5.6 6.5 5.6 4.4 6.8 4.4 8.2s.9 2.6 2.1 2.6zm11 0c1.2 0 2.1-1.2 2.1-2.6s-.9-2.6-2.1-2.6-2.1 1.2-2.1 2.6.9 2.6 2.1 2.6zM9.6 8.6c1.2 0 2.2-1.3 2.2-2.8S10.8 3 9.6 3 7.4 4.3 7.4 5.8s1 2.8 2.2 2.8zm4.8 0c1.2 0 2.2-1.3 2.2-2.8S15.6 3 14.4 3s-2.2 1.3-2.2 2.8 1 2.8 2.2 2.8z"/>
+              </svg>
+            </div>
+
+            <div class="ed-thumbs-row">
+              <div class="ed-thumb-item" id="edThumb1" title="丧彪 · 枝头倒挂的秘密视角">
+                <img
+                  src="./assets/images/bush_thumb_1.webp"
+                  alt="丧彪 · 枝头倒挂的秘密视角"
+                />
+              </div>
+              <div class="ed-thumb-item" id="edThumb2" title="丧彪 · 雨后石板路揣手手">
+                <img
+                  src="./assets/images/bush_thumb_2.webp"
+                  alt="丧彪 · 雨后石板路揣手手"
+                />
+              </div>
+              <div class="ed-thumb-item" id="edThumb3" title="丧彪 · 翻出白肚皮看自己的表情包">
+                <img
+                  src="./assets/images/bush_thumb_3.webp"
+                  alt="丧彪 · 翻出白肚皮看自己的表情包"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           B. 手机端首页布局（1:1 还原《校园猫咪温柔日常.png》）
+           左下角精选图采用本次上传的第 3 张原图 (bush_orig_1.webp 灌木丛探头)，
+           右下角精选图采用本次上传的第 2 张原图 (bush_card_left.webp 路面回眸)！
+           ====================================================================== -->
+      <div class="mobile-home-wrapper" id="mobileHomeWrapper">
+        <button type="button" class="mob-preview-floating-switch" id="btnSwitchToDesktopView">
+          💻 切回电脑端首页视图
+        </button>
+
+        <div class="mob-phone-shell" id="mobPhoneShell">
+          <!-- 顶部半透明导航条 -->
+          <header class="mob-top-bar">
+            <div class="mob-brand-left">
+              <svg class="mob-brand-paw" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 13.2c-2.6 0-4.8 1.9-5.3 4.3-.3 1.4.8 2.5 2.2 2.5 1.1 0 2-.5 3.1-.5s2 .5 3.1.5c1.4 0 2.5-1.1 2.2-2.5-.5-2.4-2.7-4.3-5.3-4.3zm-5.5-2.4c1.2 0 2.1-1.2 2.1-2.6S7.7 5.6 6.5 5.6 4.4 6.8 4.4 8.2s.9 2.6 2.1 2.6zm11 0c1.2 0 2.1-1.2 2.1-2.6s-.9-2.6-2.1-2.6-2.1 1.2-2.1 2.6.9 2.6 2.1 2.6zM9.6 8.6c1.2 0 2.2-1.3 2.2-2.8S10.8 3 9.6 3 7.4 4.3 7.4 5.8s1 2.8 2.2 2.8zm4.8 0c1.2 0 2.2-1.3 2.2-2.8S15.6 3 14.4 3s-2.2 1.3-2.2 2.8 1 2.8 2.2 2.8z"/>
+              </svg>
+              <span class="mob-brand-title">Campus Cats</span>
+            </div>
+            <button type="button" class="mob-hamburger-btn" id="mobMenuBtn" aria-label="打开猫咪图鉴菜单">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </header>
+
+          <!-- 顶部灌木丛倒挂猫咪暖阳主横幅 -->
+          <div class="mob-hero-section">
+            <img
+              id="mobHeroBannerImg"
+              class="mob-hero-img"
+              src="./assets/images/mobile_hero_upside.webp"
+              alt="手机端灌木丛倒挂猫咪主视觉"
+            />
+            <div class="mob-hero-left-content">
+              <div class="mob-script-title">
+                Campus<br />Cats
+              </div>
+              <p class="mob-hero-sub">
+                A little warmth<br />
+                in our university
+              </p>
+              <div class="mob-hero-divider" aria-hidden="true"></div>
+              <svg class="mob-hero-paw-mini" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 13.2c-2.6 0-4.8 1.9-5.3 4.3-.3 1.4.8 2.5 2.2 2.5 1.1 0 2-.5 3.1-.5s2 .5 3.1.5c1.4 0 2.5-1.1 2.2-2.5-.5-2.4-2.7-4.3-5.3-4.3zm-5.5-2.4c1.2 0 2.1-1.2 2.1-2.6S7.7 5.6 6.5 5.6 4.4 6.8 4.4 8.2s.9 2.6 2.1 2.6zm11 0c1.2 0 2.1-1.2 2.1-2.6s-.9-2.6-2.1-2.6-2.1 1.2-2.1 2.6.9 2.6 2.1 2.6zM9.6 8.6c1.2 0 2.2-1.3 2.2-2.8S10.8 3 9.6 3 7.4 4.3 7.4 5.8s1 2.8 2.2 2.8zm4.8 0c1.2 0 2.2-1.3 2.2-2.8S15.6 3 14.4 3s-2.2 1.3-2.2 2.8 1 2.8 2.2 2.8z"/>
+              </svg>
+              <button type="button" class="mob-explore-pill" id="btnMobExploreMore">
+                <span>探索更多</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <div class="mob-carousel-dots" id="mobCarouselDots">
+              <button type="button" class="mob-dot active" data-mob-hero="0" aria-label="主图 1"></button>
+              <button type="button" class="mob-dot" data-mob-hero="1" aria-label="主图 2"></button>
+              <button type="button" class="mob-dot" data-mob-hero="2" aria-label="主图 3"></button>
+            </div>
+          </div>
+
+          <!-- 圆角奶油色主体抽屉区 -->
+          <div class="mob-sheet-body">
+            <!-- 卡片 1：认识这位小朋友 / CAT PROFILE -->
+            <article class="mob-profile-card">
+              <div class="mob-card-header-row">
+                <div class="mob-section-title-group">
+                  <svg class="mob-section-paw" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 13.2c-2.6 0-4.8 1.9-5.3 4.3-.3 1.4.8 2.5 2.2 2.5 1.1 0 2-.5 3.1-.5s2 .5 3.1.5c1.4 0 2.5-1.1 2.2-2.5-.5-2.4-2.7-4.3-5.3-4.3zm-5.5-2.4c1.2 0 2.1-1.2 2.1-2.6S7.7 5.6 6.5 5.6 4.4 6.8 4.4 8.2s.9 2.6 2.1 2.6zm11 0c1.2 0 2.1-1.2 2.1-2.6s-.9-2.6-2.1-2.6-2.1 1.2-2.1 2.6.9 2.6 2.1 2.6zM9.6 8.6c1.2 0 2.2-1.3 2.2-2.8S10.8 3 9.6 3 7.4 4.3 7.4 5.8s1 2.8 2.2 2.8zm4.8 0c1.2 0 2.2-1.3 2.2-2.8S15.6 3 14.4 3s-2.2 1.3-2.2 2.8 1 2.8 2.2 2.8z"/>
+                  </svg>
+                  <h2 class="mob-section-cn-title">认识这位小朋友</h2>
+                </div>
+                <span class="mob-profile-en-tag">CAT PROFILE</span>
+              </div>
+
+              <div class="mob-profile-grid">
+                <div class="mob-profile-photo-wrap" id="mobProfilePhotoCard" title="点击预览大图">
+                  <img
+                    src="./assets/images/mobile_profile_cat.webp"
+                    alt="认识这位小朋友猫咪档案照"
+                  />
+                </div>
+
+                <div class="mob-profile-meta">
+                  <div class="mob-meta-list">
+                    <span class="mob-meta-k">Name</span>
+                    <span class="mob-meta-sep">·</span>
+                    <span class="mob-meta-v">丧彪</span>
+
+                    <span class="mob-meta-k">Age</span>
+                    <span class="mob-meta-sep">·</span>
+                    <span class="mob-meta-v">Unknown</span>
+
+                    <span class="mob-meta-k">Favorite</span>
+                    <span class="mob-meta-sep">·</span>
+                    <span class="mob-meta-v">Sunshine</span>
+                  </div>
+                  <p class="mob-profile-desc">
+                    一只在校园里自由漫步的猫，<br />
+                    也是我们共同的朋友。
+                  </p>
+                </div>
+              </div>
+
+              <svg class="mob-profile-watermark-paw" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 13.2c-2.6 0-4.8 1.9-5.3 4.3-.3 1.4.8 2.5 2.2 2.5 1.1 0 2-.5 3.1-.5s2 .5 3.1.5c1.4 0 2.5-1.1 2.2-2.5-.5-2.4-2.7-4.3-5.3-4.3zm-5.5-2.4c1.2 0 2.1-1.2 2.1-2.6S7.7 5.6 6.5 5.6 4.4 6.8 4.4 8.2s.9 2.6 2.1 2.6zm11 0c1.2 0 2.1-1.2 2.1-2.6s-.9-2.6-2.1-2.6-2.1 1.2-2.1 2.6.9 2.6 2.1 2.6zM9.6 8.6c1.2 0 2.2-1.3 2.2-2.8S10.8 3 9.6 3 7.4 4.3 7.4 5.8s1 2.8 2.2 2.8zm4.8 0c1.2 0 2.2-1.3 2.2-2.8S15.6 3 14.4 3s-2.2 1.3-2.2 2.8 1 2.8 2.2 2.8z"/>
+              </svg>
+            </article>
+
+            <!-- 卡片 2：暖阳散景语录横幅 -->
+            <div class="mob-quote-banner">
+              <img
+                class="mob-quote-banner-bg"
+                src="./assets/images/mobile_quote_bg.webp"
+                alt="暖阳散景背景"
+              />
+              <div class="mob-quote-banner-overlay" aria-hidden="true"></div>
+              <p class="mob-quote-banner-text">
+                “ 和猫咪的相遇，<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;是校园里最温柔的意外。”
+                <span class="mob-quote-tail-line" aria-hidden="true"></span>
+              </p>
+            </div>
+
+            <!-- 板块 3：校园猫咪 · 精选瞬间 -->
+            <div class="mob-featured-section">
+              <div class="mob-card-header-row" style="margin-bottom: 2px;">
+                <div class="mob-section-title-group">
+                  <svg class="mob-section-paw" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 13.2c-2.6 0-4.8 1.9-5.3 4.3-.3 1.4.8 2.5 2.2 2.5 1.1 0 2-.5 3.1-.5s2 .5 3.1.5c1.4 0 2.5-1.1 2.2-2.5-.5-2.4-2.7-4.3-5.3-4.3zm-5.5-2.4c1.2 0 2.1-1.2 2.1-2.6S7.7 5.6 6.5 5.6 4.4 6.8 4.4 8.2s.9 2.6 2.1 2.6zm11 0c1.2 0 2.1-1.2 2.1-2.6s-.9-2.6-2.1-2.6-2.1 1.2-2.1 2.6.9 2.6 2.1 2.6zM9.6 8.6c1.2 0 2.2-1.3 2.2-2.8S10.8 3 9.6 3 7.4 4.3 7.4 5.8s1 2.8 2.2 2.8zm4.8 0c1.2 0 2.2-1.3 2.2-2.8S15.6 3 14.4 3s-2.2 1.3-2.2 2.8 1 2.8 2.2 2.8z"/>
+                  </svg>
+                  <h2 class="mob-section-cn-title">校园猫咪 · 精选瞬间</h2>
+                </div>
+                <button type="button" class="mob-more-btn" id="btnMobFeaturedMore">
+                  <span>MORE</span>
+                  <span>→</span>
+                </button>
+              </div>
+
+              <div class="mob-featured-two-grid">
+                <!-- 左下角：灌木丛探头 -->
+                <div class="mob-featured-photo-card" id="mobFeaturedBottomLeft" title="丧彪 · 灌木丛里的好奇凝视">
+                  <img
+                    src="./assets/images/bush_orig_1.webp"
+                    alt="丧彪 · 灌木丛里的好奇凝视"
+                  />
+                </div>
+
+                <!-- 右下角：路面温柔回眸 -->
+                <div class="mob-featured-photo-card" id="mobFeaturedBottomRight" title="丧彪 · 阳光下温柔的回眸">
+                  <img
+                    src="./assets/images/bush_card_left.webp"
+                    alt="丧彪 · 阳光下温柔的回眸"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 手机端底部固定 5 图标导航栏 -->
+          <nav class="mob-bottom-tabbar" aria-label="手机端底部导航">
+            <button type="button" class="mob-tab-btn" id="mobTabHome" aria-label="首页">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#6c7050">
+                <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/>
+              </svg>
+            </button>
+            <button type="button" class="mob-tab-btn" id="mobTabGallery" aria-label="相册图鉴">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c7050" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="3"/>
+                <circle cx="8.5" cy="9.5" r="1.5"/>
+                <path d="M21 15l-5-5L5 20"/>
+              </svg>
+            </button>
+            <button type="button" class="mob-tab-btn" id="mobTabCenterPaw" aria-label="进入全屏海报页">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#6c7050">
+                <path d="M12 13.2c-2.6 0-4.8 1.9-5.3 4.3-.3 1.4.8 2.5 2.2 2.5 1.1 0 2-.5 3.1-.5s2 .5 3.1.5c1.4 0 2.5-1.1 2.2-2.5-.5-2.4-2.7-4.3-5.3-4.3zm-5.5-2.4c1.2 0 2.1-1.2 2.1-2.6S7.7 5.6 6.5 5.6 4.4 6.8 4.4 8.2s.9 2.6 2.1 2.6zm11 0c1.2 0 2.1-1.2 2.1-2.6s-.9-2.6-2.1-2.6-2.1 1.2-2.1 2.6.9 2.6 2.1 2.6zM9.6 8.6c1.2 0 2.2-1.3 2.2-2.8S10.8 3 9.6 3 7.4 4.3 7.4 5.8s1 2.8 2.2 2.8zm4.8 0c1.2 0 2.2-1.3 2.2-2.8S15.6 3 14.4 3s-2.2 1.3-2.2 2.8 1 2.8 2.2 2.8z"/>
+              </svg>
+            </button>
+            <button type="button" class="mob-tab-btn" id="mobTabHeart" aria-label="喜爱投喂">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c7050" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+              </svg>
+            </button>
+            <button type="button" class="mob-tab-btn" id="mobTabUser" aria-label="加入我们">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c7050" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="scrapbook-modal-backdrop" id="photoLightboxModal" role="dialog" aria-modal="true" aria-label="丧彪的照片">
+    <div class="lightbox-img-wrap">
+      <img id="lightboxPreviewImg" src="./assets/images/bush_orig_1.webp" alt="丧彪 · 灌木丛里的好奇凝视" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaptionText">丧彪 · 灌木丛里的好奇凝视</span>
+        <div class="lightbox-actions">
+          <button type="button" class="lightbox-nav-btn" id="btnLightboxPrev" aria-label="上一张">← 上一张</button>
+          <span class="lightbox-counter" id="lightboxCounter">1 / 5</span>
+          <button type="button" class="lightbox-nav-btn" id="btnLightboxNext" aria-label="下一张">下一张 →</button>
+          <button type="button" class="primary-submit-btn" id="btnCloseLightbox">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 1：本地图片替换路径说明 & 实时本地图片预览器 -->
+
+  <div class="scrapbook-modal-backdrop" id="contributeModal" role="dialog" aria-modal="true" aria-labelledby="contributeModalTitle">
+    <div class="scrapbook-modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="contributeModalTitle">欢迎加入我们 · Join Us</h2>
+        <button type="button" class="modal-close-btn" id="btnCloseContributeModal" aria-label="关闭弹窗">✕</button>
+      </div>
+
+      <p style="font-size: 0.86rem; line-height: 1.6; color: #52341e; margin-bottom: 14px;">
+        发现了新的校园猫照片或想补充猫猫的性格小习惯？欢迎通过下方邮箱联系《Campus Cats · 校园猫图鉴》维护团队：
+      </p>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; background: #f3e4cc; padding: 12px 16px; border-radius: 12px; margin-bottom: 14px;">
+        <span style="font-size: 0.88rem; font-weight: 600; color: #4d2a12;">📮 联系邮箱：417739697@qq.com</span>
+        <button type="button" class="primary-submit-btn" id="btnCopyEmail">复制邮箱</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="scrapbook-toast" id="scrapbookToast" role="status" aria-live="polite"></div>
+
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. 图片资源常量
+         ====================================================================== */
+      const IMG_BUSH_ORIG_1   = './assets/images/bush_orig_1.webp';
+      const IMG_BUSH_ORIG_2   = './assets/images/bush_orig_2.webp';
+      const IMG_BUSH_THUMB_1  = './assets/images/bush_thumb_1.webp';
+      const IMG_BUSH_THUMB_2  = './assets/images/bush_thumb_2.webp';
+      const IMG_BUSH_THUMB_3  = './assets/images/bush_thumb_3.webp';
+      const IMG_MOB_HERO_UPSIDE  = './assets/images/mobile_hero_upside.webp';
+      const IMG_MOB_PROFILE_CAT  = './assets/images/mobile_profile_cat.webp';
+
+      /* ======================================================================
+         2. DOM 引用与全局状态
+         ====================================================================== */
+      const toastEl            = document.getElementById('scrapbookToast');
+      const photoLightboxModal = document.getElementById('photoLightboxModal');
+      const lightboxPreviewImg = document.getElementById('lightboxPreviewImg');
+      const lightboxCaptionText = document.getElementById('lightboxCaptionText');
+
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2400);
+      }
+
+      /* ======================================================================
+         3. 电脑端 / 手机端视图切换
+         ====================================================================== */
+      document.getElementById('btnSwitchToMobileView').addEventListener('click', function () {
+        document.body.classList.add('force-mobile-home');
+        showToast('已切换至手机端《校园猫咪温柔日常》视觉风格预览');
+      });
+
+      document.getElementById('btnSwitchToDesktopView').addEventListener('click', function () {
+        document.body.classList.remove('force-mobile-home');
+        showToast('已切回电脑端《阳光下的校园猫咪》首页视图');
+      });
+
+      /* ======================================================================
+         4. 电脑端导航栏
+         ====================================================================== */
+      document.getElementById('edBrandLogo').addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('navHomeBtn').addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('navGalleryBtn').addEventListener('click', function () {
+        openLightbox(0);
+      });
+
+      document.getElementById('navAboutBtn').addEventListener('click', function () {
+        const aboutEl = document.getElementById('edAboutSection');
+        if (aboutEl) aboutEl.scrollIntoView({ behavior: 'smooth' });
+        showToast('About Our Cat · 一只在校园里自由漫步的猫，也是我们共同的朋友');
+      });
+
+      document.getElementById('navStoriesBtn').addEventListener('click', function () {
+        const quoteCard = document.querySelector('.ed-quote-card');
+        if (!quoteCard) return;
+        quoteCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        /* 等滚动到位之后再亮，避免动画在途中就走完 */
+        setTimeout(function () {
+          quoteCard.classList.remove('quote-glow');
+          void quoteCard.offsetWidth;
+          quoteCard.classList.add('quote-glow');
+          setTimeout(function () { quoteCard.classList.remove('quote-glow'); }, 2200);
+        }, 430);
+      });
+
+      document.getElementById('navJoinUsBtn').addEventListener('click', function () {
+        document.getElementById('contributeModal').classList.add('open');
+      });
+
+      document.getElementById('btnHeroExploreMore').addEventListener('click', function () {
+        const aboutSection = document.getElementById('edAboutSection');
+        if (aboutSection) aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      /* ======================================================================
+         5. 手机端交互
+         ====================================================================== */
+      /* 把手机壳内部平滑滚动到指定元素 */
+      function scrollPhoneTo(targetEl) {
+        const shell = document.getElementById('mobPhoneShell');
+        if (!shell || !targetEl) return;
+        const shellRect = shell.getBoundingClientRect();
+        const elRect = targetEl.getBoundingClientRect();
+        const nextTop = shell.scrollTop + (elRect.top - shellRect.top) - 18;
+        shell.scrollTo({ top: Math.max(nextTop, 0), behavior: 'smooth' });
+      }
+
+      document.getElementById('mobMenuBtn').addEventListener('click', function () {
+        openLightbox(0);
+      });
+
+      document.getElementById('btnMobExploreMore').addEventListener('click', function () {
+        document.body.classList.add('force-mobile-home');
+        setTimeout(function () {
+          scrollPhoneTo(document.getElementById('mobProfilePhotoCard'));
+        }, 80);
+      });
+
+      document.getElementById('btnMobFeaturedMore').addEventListener('click', function () {
+        openLightbox(0);
+      });
+
+      // 手机端顶部轮播圆点
+      const mobHeroPhotos = [IMG_MOB_HERO_UPSIDE, IMG_BUSH_ORIG_1, IMG_BUSH_ORIG_2];
+      const mobHeroBannerImg = document.getElementById('mobHeroBannerImg');
+      const mobCarouselDots = document.getElementById('mobCarouselDots');
+
+      mobCarouselDots.addEventListener('click', function (e) {
+        const dot = e.target.closest('.mob-dot');
+        if (!dot) return;
+        const idx = parseInt(dot.getAttribute('data-mob-hero') || '0', 10);
+        mobHeroBannerImg.src = mobHeroPhotos[idx] || IMG_MOB_HERO_UPSIDE;
+        Array.prototype.forEach.call(mobCarouselDots.querySelectorAll('.mob-dot'), function (d, i) {
+          d.classList.toggle('active', i === idx);
+        });
+      });
+
+      // 手机端底部 5 图标导航
+      document.getElementById('mobTabHome').addEventListener('click', function () {
+        const shell = document.getElementById('mobPhoneShell');
+        if (shell) shell.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('已回到《校园猫咪温柔日常》手机端首页顶部');
+      });
+
+      document.getElementById('mobTabGallery').addEventListener('click', function () {
+        openLightbox(0);
+      });
+
+      document.getElementById('mobTabCenterPaw').addEventListener('click', function () {
+        document.body.classList.add('force-mobile-home');
+        setTimeout(function () {
+          scrollPhoneTo(document.querySelector('.mob-featured-section'));
+        }, 80);
+      });
+
+      document.getElementById('mobTabHeart').addEventListener('click', function () {
+        showToast('🐾 感谢你给校园猫咪送出今日份温暖小爱心！');
+      });
+
+      document.getElementById('mobTabUser').addEventListener('click', function () {
+        document.getElementById('contributeModal').classList.add('open');
+      });
+
+      /* ======================================================================
+         6. 照片点击放大灯箱
+         ====================================================================== */
+      /* 丧彪的 5 张实拍照片：打开任意一张都能左右翻看全部 */
+      const PHOTO_GALLERY = [
+        { src: IMG_BUSH_ORIG_1,  caption: '丧彪 · 灌木丛里的好奇凝视' },
+        { src: IMG_BUSH_ORIG_2,  caption: '丧彪 · 阳光下温柔的回眸' },
+        { src: IMG_BUSH_THUMB_1, caption: '丧彪 · 枝头倒挂的秘密视角' },
+        { src: IMG_BUSH_THUMB_2, caption: '丧彪 · 雨后石板路揣手手' },
+        { src: IMG_BUSH_THUMB_3, caption: '丧彪 · 翻出白肚皮看自己的表情包' }
+      ];
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      let lightboxIndex = 0;
+
+      function renderLightbox() {
+        const item = PHOTO_GALLERY[lightboxIndex];
+        if (!item) return;
+        lightboxPreviewImg.src = item.src;
+        lightboxPreviewImg.alt = item.caption;
+        lightboxCaptionText.textContent = item.caption;
+        lightboxCounter.textContent = (lightboxIndex + 1) + ' / ' + PHOTO_GALLERY.length;
+      }
+
+      function openLightbox(index) {
+        const i = (typeof index === 'number') ? index : 0;
+        lightboxIndex = Math.min(Math.max(i, 0), PHOTO_GALLERY.length - 1);
+        renderLightbox();
+        photoLightboxModal.classList.add('open');
+      }
+
+      function stepLightbox(delta) {
+        if (!photoLightboxModal.classList.contains('open')) return;
+        lightboxIndex = (lightboxIndex + delta + PHOTO_GALLERY.length) % PHOTO_GALLERY.length;
+        renderLightbox();
+      }
+
+      /* 电脑端：左栏大图与三张缩略图 */
+      document.getElementById('edLeftPhotoCard').addEventListener('click', function () {
+        openLightbox(1);
+      });
+      document.getElementById('edThumb1').addEventListener('click', function () {
+        openLightbox(2);
+      });
+      document.getElementById('edThumb2').addEventListener('click', function () {
+        openLightbox(3);
+      });
+      document.getElementById('edThumb3').addEventListener('click', function () {
+        openLightbox(4);
+      });
+
+      /* 手机端：档案照与精选瞬间 */
+      document.getElementById('mobProfilePhotoCard').addEventListener('click', function () {
+        openLightbox(1);
+      });
+      document.getElementById('mobFeaturedBottomLeft').addEventListener('click', function () {
+        openLightbox(0);
+      });
+      document.getElementById('mobFeaturedBottomRight').addEventListener('click', function () {
+        openLightbox(1);
+      });
+
+      /* 灯箱翻页与关闭 */
+      document.getElementById('btnLightboxPrev').addEventListener('click', function () {
+        stepLightbox(-1);
+      });
+      document.getElementById('btnLightboxNext').addEventListener('click', function () {
+        stepLightbox(1);
+      });
+      document.getElementById('btnCloseLightbox').addEventListener('click', function () {
+        photoLightboxModal.classList.remove('open');
+      });
+      photoLightboxModal.addEventListener('click', function (e) {
+        if (e.target === photoLightboxModal) photoLightboxModal.classList.remove('open');
+      });
+
+      /* 键盘：← → 翻页，Esc 关闭 */
+      document.addEventListener('keydown', function (e) {
+        if (!photoLightboxModal.classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepLightbox(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepLightbox(1);
+        } else if (e.key === 'Escape') {
+          photoLightboxModal.classList.remove('open');
+        }
+      });
+
+      /* ======================================================================
+         7. Join Us / 联系弹窗
+         ====================================================================== */
+      const contributeModal = document.getElementById('contributeModal');
+
+      document.getElementById('btnCloseContributeModal').addEventListener('click', function () {
+        contributeModal.classList.remove('open');
+      });
+
+      contributeModal.addEventListener('click', function (e) {
+        if (e.target === contributeModal) contributeModal.classList.remove('open');
+      });
+
+      document.getElementById('btnCopyEmail').addEventListener('click', function () {
+        const email = '417739697@qq.com';
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已复制联系邮箱：' + email);
+        } catch (err) {}
+        document.body.removeChild(ta);
+      });
+    })();
+  </script>
+</body>
+</html>
